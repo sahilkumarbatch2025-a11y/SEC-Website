@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crumble & Co. — Artisan Bakery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #fdf6ec;
+      --warm: #f5e6cc;
+      --brown: #5c3d1e;
+      --dark: #2e1a0e;
+      --accent: #c0392b;
+      --gold: #d4a853;
+      --text: #3b2410;
+      --light-text: #7a5c3e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background-color: var(--cream); color: var(--text); }
+
+    /* NAV */
+    nav {
+      background-color: var(--brown);
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 48px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--gold); letter-spacing: 1px; }
+    .nav-logo span { color: #fff; font-style: italic; font-weight: 400; }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav ul a { color: #e8d5b7; text-decoration: none; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; transition: color 0.2s; }
+    nav ul a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--brown) 60%, #8b5e3c 100%);
+      min-height: 92vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 60px 24px; position: relative; overflow: hidden;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 700px; }
+    .hero-tag {
+      display: inline-block; background: var(--gold); color: var(--dark);
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 2px; margin-bottom: 28px;
+      animation: fadeDown 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem); color: #fff; line-height: 1.1; margin-bottom: 20px;
+      animation: fadeDown 0.9s 0.1s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero p { color: #d6bfa0; font-size: 1.15rem; font-weight: 300; line-height: 1.7; margin-bottom: 40px; animation: fadeDown 1s 0.2s ease both; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeDown 1s 0.3s ease both; }
+
+    .btn { padding: 14px 36px; border-radius: 3px; font-size: 0.9rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.25s; display: inline-block; }
+    .btn-primary { background: var(--gold); color: var(--dark); }
+    .btn-primary:hover { background: #e8bc62; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .btn-outline { border: 2px solid rgba(255,255,255,0.4); color: #fff; background: transparent; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* SECTIONS */
+    section { padding: 80px 48px; }
+    .section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--dark); line-height: 1.2; margin-bottom: 16px; }
+    .section-sub { color: var(--light-text); font-size: 1rem; font-weight: 300; line-height: 1.7; max-width: 560px; }
+
+    /* ABOUT */
+    #about { background: var(--warm); display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-visual { background: linear-gradient(160deg, var(--brown), var(--dark)); border-radius: 4px; height: 380px; display: flex; align-items: center; justify-content: center; font-size: 6rem; box-shadow: 8px 8px 0 var(--gold); }
+    .about-text .highlight { margin-top: 28px; display: flex; gap: 32px; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--brown); font-weight: 700; }
+    .stat-label { font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--light-text); font-weight: 700; }
+
+    /* MENU */
+    #menu { background: var(--cream); text-align: center; }
+    .menu-header { margin-bottom: 52px; }
+    .menu-header .section-sub { margin: 0 auto; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; max-width: 1100px; margin: 0 auto; }
+    .menu-card { background: #fff; border-radius: 4px; padding: 32px 24px 28px; box-shadow: 0 2px 16px rgba(92,61,30,0.08); border-bottom: 3px solid transparent; transition: all 0.3s; text-align: left; }
+    .menu-card:hover { transform: translateY(-6px); border-bottom-color: var(--gold); box-shadow: 0 12px 32px rgba(92,61,30,0.15); }
+    .menu-icon { font-size: 2.4rem; margin-bottom: 16px; }
+    .menu-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--dark); margin-bottom: 8px; }
+    .menu-card p { font-size: 0.9rem; color: var(--light-text); line-height: 1.6; margin-bottom: 16px; }
+    .menu-price { font-weight: 700; color: var(--brown); font-size: 1.05rem; }
+
+    /* REVIEWS */
+    #reviews { background: var(--brown); text-align: center; color: #fff; }
+    #reviews .section-title { color: #fff; margin: 0 auto 8px; }
+    #reviews .section-sub { color: #c9a87c; margin: 0 auto 52px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+    .review-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 32px 28px; text-align: left; transition: background 0.3s; }
+    .review-card:hover { background: rgba(255,255,255,0.13); }
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .review-text { font-style: italic; font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #f0dfc0; line-height: 1.6; margin-bottom: 20px; }
+    .reviewer { font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); }
+
+    /* CONTACT */
+    #contact { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .info-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+    .info-icon { font-size: 1.4rem; width: 44px; height: 44px; background: var(--warm); border-radius: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .info-text strong { display: block; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--light-text); font-weight: 700; margin-bottom: 4px; }
+    .info-text span { color: var(--dark); font-size: 0.95rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .contact-form input, .contact-form textarea { padding: 14px 18px; border: 1.5px solid #d8c4a8; border-radius: 3px; font-family: 'Lato', sans-serif; font-size: 0.95rem; color: var(--text); background: #fff; outline: none; transition: border-color 0.2s; resize: vertical; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--brown); }
+    .contact-form textarea { min-height: 120px; }
+    .contact-form button { background: var(--brown); color: #fff; border: none; padding: 14px; border-radius: 3px; font-size: 0.9rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: background 0.25s, transform 0.2s; }
+    .contact-form button:hover { background: var(--dark); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer { background: var(--dark); color: #9e7a58; text-align: center; padding: 32px 24px; font-size: 0.88rem; }
+    footer strong { color: var(--gold); }
+
+    /* ANIMATION */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      nav ul { gap: 16px; }
+      section { padding: 60px 24px; }
+      #about, #contact { grid-template-columns: 1fr; }
+      .about-visual { height: 220px; font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Crumble <span>& Co.</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Est. 2010 · Pune, India</div>
+    <h1>Baked with <em>Love,</em><br>Served with Joy</h1>
+    <p>Artisan breads, handcrafted pastries, and celebration cakes — made fresh every morning from the finest local ingredients.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">View Our Menu</a>
+      <a href="#contact" class="btn btn-outline">Find Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">🥐</div>
+  <div class="about-text">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">A Family Bakery Since 2010</h2>
+    <p class="section-sub">
+      What started as a small home kitchen has grown into Pune's favourite neighbourhood bakery.
+      Every loaf, every tart, every birthday cake is still made by hand — the old-fashioned way.
+    </p>
+    <div class="highlight">
+      <div class="stat"><div class="stat-num">14+</div><div class="stat-label">Years Open</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Menu Items</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Avg Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <p class="section-label">What We Bake</p>
+    <h2 class="section-title">Fresh Every Morning</h2>
+    <p class="section-sub">Everything on our menu is made from scratch before sunrise. No preservatives, no shortcuts.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-icon">🍞</div>
+      <h3>Sourdough Loaf</h3>
+      <p>72-hour fermented, crispy crust, open crumb. Our most popular bread since day one.</p>
+      <div class="menu-price">₹180</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🥐</div>
+      <h3>Butter Croissant</h3>
+      <p>French-style, 27 layers of pure butter dough, baked golden every morning at 6 AM.</p>
+      <div class="menu-price">₹95</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🎂</div>
+      <h3>Custom Cakes</h3>
+      <p>Celebration cakes made to order. Birthdays, weddings, or just because — we've got you.</p>
+      <div class="menu-price">From ₹850</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-icon">🍪</div>
+      <h3>Choco Chip Cookies</h3>
+      <p>Soft-centred, crispy-edged, loaded with dark chocolate. Packed by the dozen too.</p>
+      <div class="menu-price">₹65</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <p class="section-label" style="color:var(--gold)">What People Say</p>
+  <h2 class="section-title">Customers Love Us</h2>
+  <p class="section-sub">Over 2,000 happy customers in Pune and counting.</p>
+  <div class="reviews-grid" style="margin-top:48px">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The sourdough is genuinely the best bread I've ever had in this city. We order every week without fail."</p>
+      <div class="reviewer">— Priya M., Koregaon Park</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Ordered a wedding cake last month — absolutely stunning and even better-tasting. Everyone kept asking about it!"</p>
+      <div class="reviewer">— Rahul & Sneha K.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Their croissants are flaky, buttery perfection. My kids refuse to eat any other bakery's now. That's a problem!"</p>
+      <div class="reviewer">— Anita D., Baner</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Visit Us or<br>Say Hello</h2>
+    <div style="margin-top:32px">
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-text"><strong>Address</strong><span>12, Lane 4, Koregaon Park, Pune — 411001</span></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div class="info-text"><strong>Hours</strong><span>Mon–Sat: 7 AM – 8 PM &nbsp;|&nbsp; Sun: 8 AM – 6 PM</span></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div class="info-text"><strong>Phone</strong><span>+91 98765 43210</span></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div class="info-text"><strong>Email</strong><span>hello@crumbleandco.in</span></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="section-label">Send a Message</p>
+    <h3 class="section-title" style="font-size:1.8rem;margin-bottom:28px">Pre-order or enquire</h3>
+    <div class="contact-form">
+      <input type="text"  placeholder="Your Name" />
+      <input type="email" placeholder="Your Email" />
+      <input type="text"  placeholder="Subject (e.g. Custom Cake Order)" />
+      <textarea placeholder="Tell us what you need..."></textarea>
+      <button type="button">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Crumble & Co.</strong> &nbsp;·&nbsp; Handcrafted with ❤️ in Pune &nbsp;·&nbsp; © 2026 All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
